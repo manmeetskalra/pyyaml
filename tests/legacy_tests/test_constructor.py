@@ -9,9 +9,11 @@ import yaml.tokens
 import signal
 
 def execute(code):
-    global value
-    exec(code)
-    return value
+    # Security: Only allow specific safe operations for test fixtures
+    allowed_globals = {'__builtins__': {}}
+    local_vars = {}
+    exec(code, allowed_globals, local_vars)
+    return local_vars.get('value')
 
 def _make_objects():
     global MyLoader, MyDumper, MyTestClass1, MyTestClass2, MyTestClass3, YAMLObject1, YAMLObject2,  \
@@ -232,7 +234,9 @@ def _make_objects():
     today = datetime.date.today()
 
 def _load_code(expression):
-    return eval(expression)
+    # Security: Only allow specific safe operations for test fixtures
+    allowed_globals = {'__builtins__': {}}
+    return eval(expression, allowed_globals)
 
 def _serialize_value(data):
     if isinstance(data, list):
