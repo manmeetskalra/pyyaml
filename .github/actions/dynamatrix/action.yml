@@ -15,8 +15,7 @@ runs:
   steps:
     - id: matrix_gen
       run: |
-        # FIXME: input sanity check to prevent shell injection
-        python3 $GITHUB_ACTION_PATH/matrix_yaml_to_json.py --from-stdin << EOF
-        ${{ inputs.matrix_yaml }}
-        EOF
+        python3 $GITHUB_ACTION_PATH/matrix_yaml_to_json.py --from-stdin <<< "$MATRIX_YAML"
       shell: bash
+      env:
+        MATRIX_YAML: ${{ inputs.matrix_yaml }}
