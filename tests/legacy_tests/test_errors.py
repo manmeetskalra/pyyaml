@@ -52,11 +52,9 @@ test_emitter_error.unittest = ['.emitter-error']
 
 def test_dumper_error(error_filename, verbose=False):
     with open(error_filename, 'rb') as file:
-        code = file.read()
+        data = yaml.load(file, Loader=yaml.FullLoader)
     try:
-        import yaml
-        from io import StringIO
-        exec(code)
+        yaml.dump(data)
     except yaml.YAMLError as exc:
         if verbose:
             print("%s:" % exc.__class__.__name__, exc)
